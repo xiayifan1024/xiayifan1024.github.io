@@ -64,10 +64,10 @@ Look Light, Think Heavy: What Multimodal Chain-of-Thought Reasoning Can and Cann
 
 ### 3.1 CoT 与直接作答的形式化
 
-给定图像集合 $I$、问题 $q$：
+给定图像集合 $$I$$、问题 $$q$$：
 
-- **CoT：** $r, a = M(I, p_c, q)$，其中 $r$ 为推理过程，$a$ 为答案。$p_c$ 形如 “Please first think about the reasoning process as an internal monologue and then provide the final answer.”，并要求推理放在 `<think></think>` 中、答案放在 `\boxed{}` 中。
-- **直接作答：** $a = M(I, p_d, q)$，$p_d$ 形如 “Please generate the answer directly.”。
+- **CoT：** $$r, a = M(I, p_c, q)$$，其中 $$r$$ 为推理过程，$$a$$ 为答案。$$p_c$$ 形如 “Please first think about the reasoning process as an internal monologue and then provide the final answer.”，并要求推理放在 `<think></think>` 中、答案放在 `\boxed{}` 中。
+- **直接作答：** $$a = M(I, p_d, q)$$，$$p_d$$ 形如 “Please generate the answer directly.”。
 
 ### 3.2 任务与数据
 
