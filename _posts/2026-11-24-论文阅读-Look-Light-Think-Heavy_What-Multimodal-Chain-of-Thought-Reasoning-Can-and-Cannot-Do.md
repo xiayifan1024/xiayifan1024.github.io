@@ -71,7 +71,7 @@ Look Light, Think Heavy: What Multimodal Chain-of-Thought Reasoning Can and Cann
 
 ### 3.2 任务与数据
 
-12 类任务分为感知和推理两组，每个数据集抽取 150–250 题（附录 A、Table 1）。可以看到，针对任务的评估数据其实并不多，不过该论文是 empirical analysis 性质论文，不做过多评判。
+12 类任务分为感知和推理两组，每个数据集抽取 150–250 题（附录 A、Table 1）。可以看到，针对各项任务的评估数据其实并不多，不过该论文是 empirical analysis 性质论文，不做过多评判。
 
 | 类别 | 任务 | 数据来源（样本数） |
 | --- | --- | --- |

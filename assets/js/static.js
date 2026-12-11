@@ -38,6 +38,19 @@ document.querySelectorAll(".page__content pre").forEach((pre) => {
   toolbar.append(button);
 });
 
+// 点击正文图片，在新标签页查看原图；保留已有图片链接。
+document.querySelectorAll(".blog-reading article.page .page__content img").forEach((img) => {
+  if (img.closest("a")) return;
+  const link = document.createElement("a");
+  link.className = "post-image-link";
+  link.href = img.currentSrc || img.src;
+  link.target = "_blank";
+  link.rel = "noopener";
+  link.title = "查看原图";
+  img.before(link);
+  link.append(img);
+});
+
 // 双击个人照片切换彩蛋；刷新页面后恢复默认照片。
 document.querySelectorAll(".resume-photo[data-easter-egg-src]").forEach((photo) => {
   const originalSrc = photo.getAttribute("src");

@@ -88,11 +88,22 @@ body.blog-reading { font-size: 17px; }
 .blog-reading .archive__item-excerpt { font-size: 1em; line-height: 1.7; }
 .blog-reading #main { max-width: 1440px; padding-inline: 24px; }
 
-.spatial-survey .page__content p > img:only-child {
+.blog-reading article.page .page__content img {
   display: block;
   max-width: 100%;
+  max-height: 500px;
+  width: auto;
   height: auto;
-  margin: 1.4em auto;
+  margin-inline: auto;
+  float: none;
+}
+
+.blog-reading article.page .page__content .post-image-link img {
+  cursor: zoom-in;
+}
+
+@media (min-width: 1024px) {
+  .blog-reading article.page .page__content img { max-width: 80%; }
 }
 .spatial-survey .page__content th,
 .spatial-survey .page__content td {

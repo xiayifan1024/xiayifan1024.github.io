@@ -12,8 +12,8 @@ math: true
 [OVO-S-Bench: A Hierarchical Benchmark for Streaming Spatial Intelligence in Multimodal LLMs](https://arxiv.org/abs/2606.03890)
 
 - **作者：** Yifei Li、Pengyiang Liu、Yuhang Zang、Zhongyue Shi、Qi Fu、Hongye Hao、Jiwen Lu
-- **机构：** Tsinghua University,  Shanghai AI Laboratory,  Beihang University
-- **会议：** EMNLP 2026；[项目页面](https://internlm.github.io/OVO-S-Bench/)标注为 Oral。
+- **机构：** 清华大学, 上海人工智能实验室, 北京航空航天大学
+- **会议：** [EMNLP 2026-Oral](https://internlm.github.io/OVO-S-Bench/)
 - **项目页面：** [OVO-S-Bench](https://internlm.github.io/OVO-S-Bench/)
 - **代码：** [InternLM/OVO-S-Bench](https://github.com/InternLM/OVO-S-Bench)
 - **数据：** [JoeLeelyf/OVO-S-Bench](https://huggingface.co/datasets/JoeLeelyf/OVO-S-Bench)
@@ -53,8 +53,8 @@ math: true
 |  | 架构与空间表征增强 | SpatialVLM、Spatial-MLLM、SpaceMind | 分别通过空间信息监督、专用空间 token、相机引导的模态融合等方式，引入空间或几何信息 |
 |  | 推理时适配与增强 | Cambrian-S、Spatial-TTT | 在推理阶段调整视频消费和空间状态维护方式，包括预测式世界建模、主动记忆管理，以及测试时快速权重更新；不统一等同于无训练方法 |
 | 长视频与流式视频理解 | 长视频理解 Benchmark | EgoSchema、LongVideoBench、LVBench | 评估长时序内容理解、跨片段信息整合与历史检索，通常采用离线访问协议 |
-| 长视频与流式视频理解 | 流式视频理解 Benchmark | StreamingBench、OVBench、OVO-Bench、OST-Bench、SVCBench；相关具身流式评估包括 StreamEQA | 在查询时限制未来信息访问，评估实时问答、历史回忆、响应时机、在线场景理解或持续计数 |
-|  | 历史记忆与输入压缩优化 | Streaming Long Video Understanding with Large Language Models、Flash-VStream、TimeChat-Online、StreamForest、HERMES、StreamingTOM、FluxMem | 通过记忆库、视觉 token 剪枝、KV 缓存管理、事件分段及层级记忆，在有限资源下保留历史；主要面向语义与事件信息，空间结构保真仍需验证 |
+| | 流式视频理解 Benchmark | StreamingBench、OVBench、OVO-Bench、OST-Bench、SVCBench；相关具身流式评估包括 StreamEQA | 在查询时限制未来信息访问，评估实时问答、历史回忆、响应时机、在线场景理解或持续计数 |
+| | 历史记忆与输入压缩优化 | Streaming Long Video Understanding with Large Language Models、Flash-VStream、TimeChat-Online、StreamForest、HERMES、StreamingTOM、FluxMem | 通过记忆库、视觉 token 剪枝、KV 缓存管理、事件分段及层级记忆，在有限资源下保留历史；主要面向语义与事件信息，空间结构保真仍需验证 |
 
 ### 2.2 现有工作局限性
 
