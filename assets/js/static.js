@@ -38,18 +38,46 @@ document.querySelectorAll(".page__content pre").forEach((pre) => {
   toolbar.append(button);
 });
 
-// 点击正文图片，在新标签页查看原图；保留已有图片链接。
-document.querySelectorAll(".blog-reading article.page .page__content img").forEach((img) => {
-  if (img.closest("a")) return;
-  const link = document.createElement("a");
-  link.className = "post-image-link";
-  link.href = img.currentSrc || img.src;
-  link.target = "_blank";
-  link.rel = "noopener";
-  link.title = "查看原图";
-  img.before(link);
-  link.append(img);
-});
+// Share one modal across article images. Keep author-provided links intact.
+function setupImageLightbox() {
+  const images = document.querySelectorAll(
+      '.blog-reading article.page .page__content img');
+  if (!images.length || !window.HTMLDialogElement) return;
+
+  const dialog = document.createElement('dialog');
+  dialog.className = 'post-lightbox';
+  dialog.setAttribute('aria-label', '大图预览');
+  const preview = new Image();
+  const closeButton = document.createElement('button');
+  closeButton.type = 'button';
+  closeButton.setAttribute('aria-label', '关闭大图');
+  closeButton.textContent = '×';
+  closeButton.addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+  dialog.append(closeButton, preview);
+  document.body.append(dialog);
+
+  images.forEach((img) => {
+    if (img.closest('a, button')) return;
+    const trigger = document.createElement('button');
+    trigger.type = 'button';
+    trigger.className = 'post-image-trigger';
+    trigger.setAttribute('aria-haspopup', 'dialog');
+    trigger.setAttribute('aria-label', '放大图片' + (img.alt ? ' ' + img.alt : ''));
+    trigger.addEventListener('click', () => {
+      preview.alt = img.alt;
+      preview.src = img.currentSrc || img.src;
+      dialog.showModal();
+    });
+    const source = img.closest('picture') || img;
+    source.before(trigger);
+    trigger.append(source);
+  });
+}
+
+setupImageLightbox();
 
 // 双击个人照片切换彩蛋；刷新页面后恢复默认照片。
 document.querySelectorAll(".resume-photo[data-easter-egg-src]").forEach((photo) => {

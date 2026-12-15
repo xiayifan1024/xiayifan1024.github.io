@@ -98,8 +98,52 @@ body.blog-reading { font-size: 17px; }
   float: none;
 }
 
-.blog-reading article.page .page__content .post-image-link img {
+.post-image-trigger {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
   cursor: zoom-in;
+}
+
+html:has(.post-lightbox[open]) {
+  overflow: hidden;
+}
+
+.post-lightbox {
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.post-lightbox::backdrop {
+  background: rgb(0 0 0 / 72%);
+}
+
+.post-lightbox img {
+  display: block;
+  max-width: 94vw;
+  max-height: calc(100vh - 120px);
+  max-height: calc(100dvh - 120px);
+  background: white;
+}
+
+.post-lightbox button {
+  position: fixed;
+  top: 10px;
+  right: 12px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #222;
+  color: white;
+  font: 32px/1 sans-serif;
+  cursor: pointer;
 }
 
 @media (min-width: 1024px) {
