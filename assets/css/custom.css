@@ -146,6 +146,16 @@ html:has(.post-lightbox[open]) {
   cursor: pointer;
 }
 
+.post-lightbox button:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+.post-lightbox button:focus-visible {
+  outline: 2px solid #9dd6ff;
+  outline-offset: 2px;
+}
+
 @media (min-width: 1024px) {
   .blog-reading article.page .page__content img { max-width: 80%; }
 }
