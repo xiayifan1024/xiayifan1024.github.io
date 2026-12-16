@@ -9,7 +9,7 @@ math: true
 
 ## 论文信息
 
-Look Light, Think Heavy: What Multimodal Chain-of-Thought Reasoning Can and Cannot Do
+[Look Light, Think Heavy: What Multimodal Chain-of-Thought Reasoning Can and Cannot Do](https://arxiv.org/abs/2606.22565)
 
 - **作者：** Zhuoran Jin、Kejian Zhu、Hongbang Yuan、Yupu Hao、Pengfei Cao、Yubo Chen、Kang Liu、Jun Zhao
 - **机构：** 中国科学院自动化研究所 复杂系统认知与决策智能实验室；中国科学院大学人工智能学院
