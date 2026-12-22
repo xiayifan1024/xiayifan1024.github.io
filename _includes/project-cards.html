@@ -1,0 +1,36 @@
+<div class="project-cards">
+  {% for project in site.data.projects %}
+    {% assign stats = site.data.project_stats[project.repo] %}
+    {% assign language = stats.language | default: project.language %}
+    <a class="project-card" href="https://github.com/{{ site.author.github }}/{{ project.repo }}">
+      <span class="project-card__title">
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M3 12V3a1.5 1.5 0 0 1 1.5-1.5H13v9H4.5a1.5 1.5 0 0 0 0 3H6m5 0h2v-3M6 4h4"/>
+          <path d="M8 12v3l1-1 1 1v-3"/>
+        </svg>
+        {{ project.name | escape }}
+        <span class="project-card__arrow" aria-hidden="true">↗</span>
+      </span>
+      <span>{{ project.description[page.locale] | escape }}</span>
+      <span class="project-card__meta">
+        <span class="project-card__language" data-language="{{ language | escape }}">{{ language | escape }}</span>
+        {% if stats %}
+          <span>
+            <svg width="14" height="14" viewBox="0 0 16 16" role="img" aria-label="Stars">
+              <path d="m8 1.25 2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.25.8-4.7-3.4-3.3 4.7-.7Z"/>
+            </svg>
+            {{ stats.stars }}
+          </span>
+          <span>
+            <svg width="14" height="14" viewBox="0 0 16 16" role="img" aria-label="Forks">
+              <circle cx="4" cy="3" r="1.75"/><circle cx="12" cy="3" r="1.75"/>
+              <circle cx="8" cy="13" r="1.75"/>
+              <path d="M4 5v1a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V5M8 8v3"/>
+            </svg>
+            {{ stats.forks }}
+          </span>
+        {% endif %}
+      </span>
+    </a>
+  {% endfor %}
+</div>

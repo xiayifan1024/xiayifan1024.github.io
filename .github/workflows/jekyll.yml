@@ -5,6 +5,8 @@ on:
   pull_request:
     branches: [master]
   workflow_dispatch:
+  schedule:
+    - cron: '17 19 * * *'
 permissions:
   contents: read
 concurrency:
@@ -19,6 +21,20 @@ jobs:
         with:
           ruby-version: '3.3'
           bundler-cache: true
+      - name: Refresh project languages, stars and forks
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p _data/project_stats
+          jq -r '.[].repo' _data/projects.json | while IFS= read -r repo; do
+            if stats=$(gh api "repos/$GITHUB_REPOSITORY_OWNER/$repo" \
+                --jq '{language, stars: .stargazers_count, forks: .forks_count}'); then
+              printf '%s\n' "$stats" > "_data/project_stats/$repo.json"
+            else
+              echo "::warning::Using local project details for $repo"
+            fi
+          done
       - name: Build site
         run: bundle exec jekyll build --strict_front_matter --trace
         env:

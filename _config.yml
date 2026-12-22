@@ -8,6 +8,7 @@ baseurl: ""
 repository: "xiayifan1024/xiayifan1024.github.io"
 author:
   name: "Yifan Xia"
+  github: "xiayifan1024"
   avatar: "/assets/images/profile.jpg"
   bio: ""
   location: ""

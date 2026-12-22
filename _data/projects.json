@@ -1,0 +1,20 @@
+[
+  {
+    "repo": "dsh-pdf-math-reader",
+    "name": "PDF Math Reader",
+    "language": "JavaScript",
+    "description": {
+      "en": "Translate PDFs and take notes in DeepSeek Harness.",
+      "zh-CN": "在 DeepSeek Harness 中翻译论文、对照阅读并做笔记。"
+    }
+  },
+  {
+    "repo": "Paper-Library",
+    "name": "Paper Library",
+    "language": "Python",
+    "description": {
+      "en": "Search PDFs offline, review notes and track reading progress.",
+      "zh-CN": "离线检索本地论文，查看笔记并跟踪阅读进度。"
+    }
+  }
+]
